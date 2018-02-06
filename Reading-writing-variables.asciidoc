@@ -1,0 +1,20 @@
+
+```java
+
+FmiSimulation fmu = ...
+
+RealVariable input = fmu.getModelVariables().getByName("speed").asRealVariable();
+
+//read
+double speed = input.getValue();
+//or
+fmu.getVariableAccessor().getReal("speed"); 
+
+RealVariable output = fmu.getModelVariables().getByName("force").asRealVariable();
+
+//write
+output.setValue(2d);
+//or
+fmu.getVariableAccessor().setReal("force", 2d); 
+
+```
