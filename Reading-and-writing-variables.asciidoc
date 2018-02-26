@@ -1,4 +1,4 @@
-
+# Reading variables
 ```java
 
 FmiSimulation fmu = ...
@@ -7,10 +7,14 @@ RealVariable speed = fmu.getModelVariables()
                          .getByName("speed").asRealVariable();
 
 //read
-FmuRead<Double> readSpeed = input.read(); //or fmu.getVariableAccessor().read("speed"); 
+FmuRealRead readSpeed = input.read(); //or fmu.getVariableAccessor().read("speed"); 
 
 FmiStatus status = readSpeed.getStatus(); //status
 double speed = readSpeed.getValue(); //value
+
+```
+#Writing variables
+```java 
 
 RealVariable output = fmu.getModelVariables()
                           .getByName("force").asRealVariable();
