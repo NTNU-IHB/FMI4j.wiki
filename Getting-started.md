@@ -10,8 +10,8 @@ CoSimulationFmu csFmu1 = fmuFile.asCoSimulationFmu().newInstance(); // Co-simula
 CoSimulationFmu csFmu2 = fmuFile.asCoSimulationFmu().newInstance();
 
 ModelExchangeFmu meFmu1 = fmuFile.asModelExchangeFmu().newInstance(); //Model Exchange
-ModelExchangeFmuWithIntegrator meFmu2 = fmuFile.asModelExchangeFmu()
-      .newInstance(new EulerIntergrator(1E-3)); //Self-integrating Model Exchange model
+val integrator = new EulerIntergrator(1E-3)
+ModelExchangeFmuWithIntegrator meFmu2 = fmuFile.asModelExchangeFmu().newInstance(integrator); //Self-integrating Model Exchange model
  
 ```
 
