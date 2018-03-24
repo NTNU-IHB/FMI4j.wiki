@@ -1,6 +1,6 @@
 
 
-New FMU instances are created using the FMUBuilder ```FMUBuilder(path)```.
+New FMU instances are created using the FmuFile ```FmuFile.from(path)```.
 
 ```java
 FmuFile fmuFile = FmuFile.from(new File("myFmu.fmu")); //also takes URL as an argument
