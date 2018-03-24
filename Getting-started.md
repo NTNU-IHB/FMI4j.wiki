@@ -3,8 +3,7 @@
 New FMU instances are created using the FMUBuilder ```FMUBuilder(path)```.
 
 ```java
-File fmuFile = new File("myFmu.fmu");
-FmuFile builder = FmuFile(path); //also takes URL as an argument
+FmuFile fmuFile = FmuFile.from(new File("myFmu.fmu")); //also takes URL as an argument
 
 CoSimulationFmu csFmu1 = fmuFile.asCoSimulationFmu().newInstance(); // Co-simulation
 CoSimulationFmu csFmu2 = fmuFile.asCoSimulationFmu().newInstance();
