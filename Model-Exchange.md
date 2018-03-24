@@ -4,7 +4,7 @@ FMI4j support version 2.0 of FMI for Model Exchange (ME). While you are free to 
 ##### Java API
 ```java
 FirstOrderIntegrator integrator = new ClassicalRungeKuttaIntegrator(1E-3);
-FmuFile fmuFile = new FmuFile(new File("path/to/fmu.fmu"));
+FmuFile fmuFile = FmuFile.from(new File("path/to/fmu.fmu"));
 try (FmiSimulation fmu = fmuFile.asModelExchangeFmu()
                         .newInstance(integrator)) {
 
@@ -24,7 +24,7 @@ try (FmiSimulation fmu = fmuFile.asModelExchangeFmu()
 ##### Kotlin API
 ```kotlin
 val integrator = ClassicalRungeKuttaIntegrator(1E-3)
-val fmuFile = FmuFile(File("path/to/fmu.fmu"))
+val fmuFile = FmuFile.from(File("path/to/fmu.fmu"))
 fmuFile.asModelExchangeFmu()
         .newInstance(integrator).use { fmu -> 
         
