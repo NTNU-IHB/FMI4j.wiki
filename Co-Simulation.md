@@ -2,8 +2,8 @@ FMI4j supports version 2.0 of FMI for Co-Simulation
 
 ##### Java API
 ```java
-FMUBuilder builder = new FmuBuilder(new File("path/to/fmu.fmu"));
-try(FmiSimulation fmu = builder.asCoSimulationFmu().newInstance()) {
+FmuFile fmuFile = new File.from(new File("path/to/fmu.fmu"));
+try(FmiSimulation fmu = fmuFile .asCoSimulationFmu().newInstance()) {
 
     RealVariable myVar = fmu.getVariableByName("myVar").asRealVariable()
 
@@ -26,8 +26,8 @@ try(FmiSimulation fmu = builder.asCoSimulationFmu().newInstance()) {
 ##### Kotlin API
 
 ```kotlin
-val builder = FmuBuilder(File("path/to/fmu.fmu"))
-builder.asCoSimulationFmu().newInstance().use { fmu -> 
+val fmuFile = FmuFile.from(File("path/to/fmu.fmu"))
+fmuFile.asCoSimulationFmu().newInstance().use { fmu -> 
 
     val myVar =  fmu.getVariableByName("myVar").asRealVariable()
 
