@@ -1,6 +1,5 @@
-## FMU2Jar
 
-Command line tool for packaging an FMU into a Java library. This allows you to use the FMU as any other Java library. 
+Fmu2Jar is a command line tool for packaging an FMU into a Java library. This allows you to use the FMU as any other Java library. 
 The generated library also exposes all variables from the FMU through a type safe API.
 Both Co-Simulation and Model Exchange FMUs are supported.
 
