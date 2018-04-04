@@ -10,7 +10,7 @@ try(FmiSimulation fmu = fmuFile .asCoSimulationFmu().newInstance()) {
     //assign custom start values
     myVar.setStart(2d);
                 
-    if (fmu.init() == FmiStatus.OK) {
+    if (fmu.init()) {
         
         double myValue = myVar.read().getValue(); //read
         FmiStatus status = myVar.write(5d); //write
@@ -34,7 +34,7 @@ fmuFile.asCoSimulationFmu().newInstance().use { fmu ->
     //assign custom start values
     myVar.start = 2.0
     
-    if (fmu.init() == FmiStatus.OK) {
+    if (fmu.init()) {
     
         val myVal = myVar.read().value //read
         val status = myVar.write(5.0) //write
