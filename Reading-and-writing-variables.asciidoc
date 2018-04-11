@@ -18,8 +18,7 @@ double speed = readSpeed.getValue(); //value
 
 ```java 
 
-RealVariable output = fmu.getModelVariables()
-                          .getByName("force").asRealVariable();
+RealVariable output = fmu.getVariableByName("force").asRealVariable();
 
 //write
 FmiStatus status = output.write(2.0); //or fmu.getVariableAccessor().write("force", 2.0); 
