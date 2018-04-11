@@ -10,7 +10,7 @@ try(FmiSimulation fmu = fmuFile .asCoSimulationFmu().newInstance()) {
     //assign custom start values
     myVar.setStart(2d);
                 
-    fmu.init()
+    fmu.init();
         
     double myValue = myVar.read().getValue(); //read
     FmiStatus status = myVar.write(5d); //write
