@@ -7,7 +7,8 @@ FmiSimulation fmu = ...
 RealVariable speed = fmu.getVariabletByName("speed").asRealVariable();
 
 //read
-FmuRealRead readSpeed = input.read(); //or fmu.getVariableAccessor().read("speed"); 
+FmuRealRead readSpeed = input.read(); 
+//or fmu.getVariableAccessor().read("speed"); 
 
 FmiStatus status = readSpeed.getStatus(); //status
 double speed = readSpeed.getValue(); //value
@@ -21,6 +22,7 @@ double speed = readSpeed.getValue(); //value
 RealVariable output = fmu.getVariableByName("force").asRealVariable();
 
 //write
-FmiStatus status = output.write(2.0); //or fmu.getVariableAccessor().write("force", 2.0); 
+FmiStatus status = output.write(2.0); 
+//or fmu.getVariableAccessor().write("force", 2.0); 
 
 ```
