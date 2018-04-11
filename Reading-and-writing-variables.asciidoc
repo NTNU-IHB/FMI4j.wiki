@@ -4,8 +4,7 @@
 
 FmiSimulation fmu = ...
 
-RealVariable speed = fmu.getModelVariables()
-                         .getByName("speed").asRealVariable();
+RealVariable speed = fmu.getVariabletByName("speed").asRealVariable();
 
 //read
 FmuRealRead readSpeed = input.read(); //or fmu.getVariableAccessor().read("speed"); 
