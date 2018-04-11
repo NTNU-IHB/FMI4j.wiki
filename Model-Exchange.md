@@ -11,13 +11,12 @@ try (FmiSimulation fmu = fmuFile.asModelExchangeFmu()
     //assign custom start values
     ...
 
-    if (fmu.init()) {
-       double dt = 1d/100;
-       while (fmu.getCurrentTime() < 5) {
-           if (!fmu.step(dt)) {
+    fmu.init();
+    double dt = 1d/100;
+    while (fmu.getCurrentTime() < 5) {
+        if (!fmu.step(dt)) {
              break;
-           }
-       } 
+        }
     }
     
 } //fmu is terminated
@@ -33,14 +32,14 @@ fmuFile.asModelExchangeFmu()
             //assign custom start values
             ...
         
-            if (fmu.init()) {
-                val dt = 1.0/100;
-                while (fmu.currentTime < 5) {
-                    if (!fmu.step(dt)) {
+            fmu.init()
+            val dt = 1.0/100;
+            while (fmu.currentTime < 5) {
+                if (!fmu.step(dt)) {
                       break
-                    }
                 }
             }
+            
 
         } //fmu is terminated
 ```
