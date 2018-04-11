@@ -17,7 +17,7 @@ try(FmiSimulation fmu = fmuFile .asCoSimulationFmu().newInstance()) {
         
     double dt = 1d/100;
     while (fmu.getCurrentTime() < 10) {
-        val status = fmu.doStep(dt);
+        fmu.doStep(dt);
      }
     
 } //fmu is terminated
