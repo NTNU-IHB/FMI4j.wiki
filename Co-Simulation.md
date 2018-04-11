@@ -10,16 +10,16 @@ try(FmiSimulation fmu = fmuFile .asCoSimulationFmu().newInstance()) {
     //assign custom start values
     myVar.setStart(2d);
                 
-    if (fmu.init()) {
+    fmu.init()
         
-        double myValue = myVar.read().getValue(); //read
-        FmiStatus status = myVar.write(5d); //write
+    double myValue = myVar.read().getValue(); //read
+    FmiStatus status = myVar.write(5d); //write
         
-        double dt = 1d/100;
-        while (fmu.getCurrentTime() < 10) {
-            val status = fmu.doStep(dt);
-        }
-    }
+    double dt = 1d/100;
+    while (fmu.getCurrentTime() < 10) {
+        val status = fmu.doStep(dt);
+     }
+    
 } //fmu is terminated
 ```
 
@@ -34,15 +34,14 @@ fmuFile.asCoSimulationFmu().newInstance().use { fmu ->
     //assign custom start values
     myVar.start = 2.0
     
-    if (fmu.init()) {
+    fmu.init()
     
-        val myVal = myVar.read().value //read
-        val status = myVar.write(5.0) //write
+    val myVal = myVar.read().value //read
+    val status = myVar.write(5.0) //write
     
-        val dt = 1.0/100
-        while (fmu.currentTime < 10.0) {
-            fmu.doStep(dt);
-        }
+    val dt = 1.0/100
+    while (fmu.currentTime < 10.0) {
+        fmu.doStep(dt);
     }
     
 } //fmu is terminated
