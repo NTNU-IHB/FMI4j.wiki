@@ -2,12 +2,12 @@
 
 ```java
 
-FmiSimulation fmu = ...
+FmiSimulation instance = ...
 RealVariable speedVar = fmu.getVariabletByName("speed").asRealVariable();
 
 //read
 FmuRealRead readSpeed = speedVar.read(); 
-//or fmu.getVariableAccessor().read("speed"); 
+//or instance.getVariableAccessor().read("speed"); 
 
 FmiStatus status = readSpeed.getStatus(); //status
 double speed = readSpeed.getValue(); //value
