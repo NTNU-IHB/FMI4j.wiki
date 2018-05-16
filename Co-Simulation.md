@@ -2,47 +2,47 @@ FMI4j supports version 2.0 of FMI for Co-Simulation
 
 ##### Java API
 ```java
-FmuFile fmuFile = new File.from(new File("path/to/fmu.fmu"));
-try(FmiSimulation fmu = fmuFile .asCoSimulationFmu().newInstance()) {
+Fmu fmu = Fmu.from(new File("path/to/fmu.fmu"));
+try(FmiSimulation instance = fmu.asCoSimulationFmu().newInstance()) {
 
-    RealVariable myVar = fmu.getVariableByName("myVar").asRealVariable()
+    RealVariable myVar = instance.getVariableByName("myVar").asRealVariable()
 
     //assign custom start values
     myVar.setStart(2d);
                 
-    fmu.init();
+    instance.init(); //throws on error
         
     double myValue = myVar.read().getValue(); //read
     FmiStatus status = myVar.write(5d); //write
         
     double dt = 1d/100;
-    while (fmu.getCurrentTime() < 10) {
-        fmu.doStep(dt);
+    while (instance.getCurrentTime() < 10) {
+        instance.doStep(dt);
      }
     
-} //fmu is terminated
+} //instance is terminated
 ```
 
 ##### Kotlin API
 
 ```kotlin
-val fmuFile = FmuFile.from(File("path/to/fmu.fmu"))
-fmuFile.asCoSimulationFmu().newInstance().use { fmu -> 
+val fmu = Fmu.from(File("path/to/fmu.fmu"))
+fmuFile.asCoSimulationFmu().newInstance().use { instance -> 
 
-    val myVar =  fmu.getVariableByName("myVar").asRealVariable()
+    val myVar = instance.getVariableByName("myVar").asRealVariable()
 
     //assign custom start values
     myVar.start = 2.0
     
-    fmu.init()
+    instance.init()
     
     val myVal = myVar.read().value //read
     val status = myVar.write(5.0) //write
     
     val dt = 1.0/100
-    while (fmu.currentTime < 10.0) {
-        fmu.doStep(dt);
+    while (instance.currentTime < 10.0) {
+        instance.doStep(dt);
     }
     
-} //fmu is terminated
+} //instance is terminated
 ```
