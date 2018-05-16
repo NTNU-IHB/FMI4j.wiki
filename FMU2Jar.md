@@ -6,8 +6,8 @@ Both Co-Simulation and Model Exchange FMUs are supported.
 E.g. an FMU with a variable named "Controller.speed" of type Real, will have the methods
 
 ```java
-    public double getController_speed();
-    public void setController_speed(double speed);
+    public FmuRead<Double> getController_speed();
+    public FmiStatus setController_speed(double speed);
 ``` 
 
 ### Usage
@@ -32,9 +32,9 @@ usage: fmu2jar
 
 ##### API example from kotlin
 ```kotlin
-    ControlledTemperature.newInstance().use { fmu ->  
-        val value: Double = fmu.parameters.getTemperatureSource_T()   
-    } //fmu has been automatically terminated
+    ControlledTemperature.newInstance().use { instance ->  
+        val value: Double = instance.parameters.getTemperatureSource_T()   
+    } //instance has been automatically terminated
 ```
 
 Here is an example of how the generated code looks like:
@@ -42,8 +42,8 @@ Here is an example of how the generated code looks like:
 ```kotlin
 
 class ControlledTemperature private constructor(
-    val fmu: FmiSimulation
-) : FmiSimulation by fmu {
+    val instance: FmiSimulation
+) : FmiSimulation by instance {
 
     companion object {
         
@@ -72,7 +72,7 @@ class ControlledTemperature private constructor(
          * Causality=OUTPUT
          * Variability=CONTINUOUS
          */
-        fun getTemperature_Reference() = fmu.variableAccessor.getReal(46)
+        fun getTemperature_Reference() = instance.variableAccessor.getReal(46)
             
         /**
          * Temperature_Room
@@ -81,7 +81,7 @@ class ControlledTemperature private constructor(
          * min=2.0
          * max=4.0
          */
-        fun getTemperature_Room() = fmu.variableAccessor.getReal(47)
+        fun getTemperature_Room() = instance.variableAccessor.getReal(47)
             
     }
         
