@@ -1,4 +1,4 @@
-FMI4j support version 2.0 of FMI for Model Exchange (ME). While you are free to solve ME models on you own, FMI4j will do it for you when being provided with an integrator. Any integrator from [Commons Math](http://commons.apache.org/proper/commons-math/userguide/ode.html) can be used. 
+FMI4j supports version 2.0 of FMI for Model Exchange (ME). While you are free to solve ME models on you own, FMI4j will handle it for you when provided with a solver. Any solver from [Commons Math](http://commons.apache.org/proper/commons-math/userguide/ode.html) can be used. 
 
 
 ##### Java API
