@@ -1,16 +1,16 @@
 
 
-New FMU instances are created using the FmuFile ```FmuFile.from(path)```.
+New FMU instances are created using the Fmu class ```Fmu.from(path)```.
 
 ```java
 Fmu fmu = Fmu.from(new File("myFmu.fmu")); //also takes URL as an argument
 
-CoSimulationFmu csFmu1 = fmuFile.asCoSimulationFmu().newInstance(); // Co-simulation
-CoSimulationFmu csFmu2 = fmuFile.asCoSimulationFmu().newInstance();
+CoSimulationFmuInstance csFmu1 = fmuFile.asCoSimulationFmu().newInstance(); // Co-simulation
+CoSimulationFmuInstance csFmu2 = fmuFile.asCoSimulationFmu().newInstance();
 
-ModelExchangeFmu meFmu1 = fmu.asModelExchangeFmu().newInstance(); //Model Exchange
+ModelExchangeFmuInstance meFmu1 = fmu.asModelExchangeFmu().newInstance(); //Model Exchange
 val integrator = new EulerIntergrator(1E-3)
-ModelExchangeFmuWithIntegrator meFmu2 = fmuFile.asModelExchangeFmu().newInstance(integrator); //Self-integrating Model Exchange model
+ModelExchangeFmuStepper meFmu2 = fmuFile.asModelExchangeFmu().newInstance(integrator); //Self-integrating Model Exchange model
  
 ```
 
