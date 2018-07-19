@@ -6,18 +6,4 @@ FMI4j is implemented in Kotlin.
 
 To include it in your application simply add the latest _fmi-import_ artifact from maven central to your build script:
 
-Gradle
-```
-compile group: 'no.mechatronics.sfi.fmi4j', name: 'fmi-import', version: '0.7.3'
-
-```
-
-Maven
-```
-<dependency>
-    <groupId>no.mechatronics.sfi.fmi4j</groupId>
-    <artifactId>fmi-import</artifactId>
-    <version>0.7.3</version>
-</dependency>
-
-```
+[![Maven Central](https://maven-badges.herokuapp.com/maven-central/no.mechatronics.sfi.fmi4j/fmi-import/badge.svg)](http://mvnrepository.com/artifact/no.mechatronics.sfi.fmi4j/fmi-import)
