@@ -1,1 +1,22 @@
 Welcome to the FMI4j wiki!
+
+FMI4j is a software library for working with FMUs on the JVM. It is the only library running on the JVM that supports both FMI 2.0 for Co-simulation and Model Exchange.
+
+FMI4j is implemented in Kotlin.
+
+To include it in your application simply add the latest _fmi-import_ artifact from maven central to your build script:
+
+
+```
+compile group: 'no.mechatronics.sfi.fmi4j', name: 'fmi-import', version: '0.7.2'
+
+```
+
+```
+<dependency>
+    <groupId>no.mechatronics.sfi.fmi4j</groupId>
+    <artifactId>fmi-import</artifactId>
+    <version>0.7.2</version>
+</dependency>
+
+```
