@@ -19,7 +19,7 @@ try (FmiSimulation instance = fmu.asModelExchangeFmu()
         }
     }
     
-} //fmu is terminated
+} //instance is terminated
 ```
 
 ##### Kotlin API
@@ -41,6 +41,6 @@ fmu.asModelExchangeFmu()
             }
             
 
-        } //instanceis terminated
+        } //instance is terminated
 ```
 
