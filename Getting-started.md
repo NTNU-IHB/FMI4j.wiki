@@ -9,7 +9,7 @@ CoSimulationFmuInstance csFmu1 = fmuFile.asCoSimulationFmu().newInstance(); // C
 CoSimulationFmuInstance csFmu2 = fmuFile.asCoSimulationFmu().newInstance();
 
 ModelExchangeFmuInstance meFmu1 = fmu.asModelExchangeFmu().newInstance(); //Model Exchange
-EulerIntergratorintegrator solver = new EulerIntergrator(1E-3);
+Solver solver = ApacheSolvers.euler(1E-3);
 ModelExchangeFmuStepper meFmu2 = fmuFile.asModelExchangeFmu().newInstance(solver); //Self-integrating Model Exchange model
  
 ```
