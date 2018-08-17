@@ -16,7 +16,8 @@ double speed = readSpeed.getValue(); //value
 
 ## Writing variables
 
-```java 
+```java
+
 FmiSimulation instance = ...
 RealVariable forceVar = instance.getVariableByName("force").asRealVariable();
 
