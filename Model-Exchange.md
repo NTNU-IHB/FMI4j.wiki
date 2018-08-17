@@ -3,10 +3,10 @@ FMI4j supports version 2.0 of FMI for Model Exchange (ME). While you are free to
 
 ##### Java API
 ```java
-FirstOrderIntegrator integrator = new ClassicalRungeKuttaIntegrator(1E-3);
+Solver solver = ApacheSolvers.euler(1E-3);
 Fmu fmu = Fmu.from(new File("path/to/fmu.fmu"));
 try (FmiSimulation instance = fmu.asModelExchangeFmu()
-                        .newInstance(integrator)) {
+                        .newInstance(solver)) {
 
     //assign custom start values
     ...
