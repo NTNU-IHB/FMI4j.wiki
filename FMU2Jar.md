@@ -3,11 +3,10 @@ Fmu2Jar is a command line tool for packaging an FMU into a Java library. This al
 The generated library also exposes all variables from the FMU through a type safe API.
 Both Co-Simulation and Model Exchange FMUs are supported.
 
-E.g. an FMU with a variable named "Controller.speed" of type Real, will have the methods
+E.g. an FMU with a variable named "Controller.speed" of type Real, will have the method
 
 ```java
-    public FmuRead<Double> getController_speed();
-    public FmiStatus setController_speed(double speed);
+    public RealVariable getController_speed();
 ``` 
 
 ### Usage
