@@ -24,10 +24,10 @@ try (FmiSimulation instance = fmu.asModelExchangeFmu()
 
 ##### Kotlin API
 ```kotlin
-val integrator = ClassicalRungeKuttaIntegrator(1E-3)
+val solver = ApacheSolvers.rk4(1E-3)
 val fmu = Fmu.from(File("path/to/fmu.fmu"))
 fmu.asModelExchangeFmu()
-        .newInstance(integrator).use { fmu -> 
+        .newInstance(solver).use { fmu -> 
         
             //assign custom start values
             ...
@@ -43,4 +43,3 @@ fmu.asModelExchangeFmu()
 
         } //instance is terminated
 ```
-
