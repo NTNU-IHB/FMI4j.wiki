@@ -47,4 +47,4 @@ fun main(args: Array<String>) {
 }
 ```
 
-Where __ControlledTemperature__ is the name of the FMU and __temperature_Reference__ is a real valued variable named __temperature.reference__ with OUTPUT causality.
+Where __ControlledTemperature__ is the name of the FMU and _temperature_Reference_ is a real valued variable named _temperature.reference_ with OUTPUT causality.
