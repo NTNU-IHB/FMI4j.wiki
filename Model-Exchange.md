@@ -5,21 +5,21 @@ FMI4j supports version 2.0 of FMI for Model Exchange (ME). While you are free to
 ```java
 Solver solver = ApacheSolvers.euler(1E-3);
 Fmu fmu = Fmu.from(new File("path/to/fmu.fmu"));
-try (FmiSimulation instance = fmu.asModelExchangeFmu()
+try (FmuSlave slave = fmu.asModelExchangeFmu()
                         .newInstance(solver)) {
 
     //assign custom start values
     ...
 
-    instance.init();
+    slave.init();
     double dt = 1d/100;
-    while (instance.getCurrentTime() < 5) {
-        if (!instance.step(dt)) {
+    while (slave.getCurrentTime() < 5) {
+        if (!slave.step(dt)) {
              break;
         }
     }
     
-} //instance is terminated
+} //slave is terminated
 ```
 
 ##### Kotlin API
@@ -27,19 +27,19 @@ try (FmiSimulation instance = fmu.asModelExchangeFmu()
 val solver = ApacheSolvers.rk4(1E-3)
 val fmu = Fmu.from(File("path/to/fmu.fmu"))
 fmu.asModelExchangeFmu()
-        .newInstance(solver).use { fmu -> 
+        .newInstance(solver).use { slave -> 
         
             //assign custom start values
             ...
         
-            instance.init()
+            slave.init()
             val dt = 1.0/100;
-            while (instance.currentTime < 5) {
-                if (!instance.step(dt)) {
+            while (slave.currentTime < 5) {
+                if (!slave.step(dt)) {
                       break
                 }
             }
             
 
-        } //instance is terminated
+        } //slave is terminated
 ```
