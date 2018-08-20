@@ -3,7 +3,7 @@ To apply the plugin in your Gradle project, simply add
 
 ```gradle
 plugins {
-    id "no.mechatronics.sfi.fmi4j.FmuPlugin" version "0.2.1"
+    id "no.mechatronics.sfi.fmi4j.FmuPlugin" version "0.3"
 }
 ```
 
@@ -11,7 +11,7 @@ The plugin will automatically adds a dependency to the FMI4j artifact ```fmi-imp
 
 ```gradle
 fmi4j {
-    version = "0.9"
+    version = "0.9.1"
     configurationName = "compile"
 }
 ```
@@ -34,11 +34,12 @@ fun main(args: Array<String>) {
         while (slave.currentTime <= stop) {
 
             if (!slave.doStep(stepSize)) {
-                break;
+                break
             }
 
-            val read = tempRef.read()
-            println("t=${slave.currentTime}, ${tempRef.name}=${read.value}")
+            tempRef.read().also {
+                println("t=${slave.currentTime}, ${tempRef.name}=${it.value}")
+            }
 
         }
 
