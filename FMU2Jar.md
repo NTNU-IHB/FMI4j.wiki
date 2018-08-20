@@ -31,7 +31,7 @@ usage: fmu2jar
 
 ##### API example from kotlin
 ```kotlin
-    ControlledTemperature.newInstance().use { instance ->  
+    ControlledTemperature.newInstance().use { slave ->  
         val value: Double = instance.parameters.getTemperatureSource_T()   
     } //instance has been automatically terminated
 ```
