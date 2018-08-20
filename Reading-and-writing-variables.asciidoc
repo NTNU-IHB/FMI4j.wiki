@@ -2,7 +2,7 @@
 
 ```java
 
-FmiSimulation instance = ...
+FmuInstance instance = ...
 RealVariable speedVar = instance.getVariabletByName("speed").asRealVariable();
 
 //read
@@ -18,7 +18,7 @@ double speed = readSpeed.getValue(); //value
 
 ```java
 
-FmiSimulation instance = ...
+FmuInstance instance = ...
 RealVariable forceVar = instance.getVariableByName("force").asRealVariable();
 
 //write
