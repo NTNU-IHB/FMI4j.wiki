@@ -21,9 +21,9 @@ This will let you write code similar to this:
 ```kotlin
 fun main(args: Array<String>) {
 
-    ControlledTemperature.newInstance().use { instance ->
+    ControlledTemperature.newInstance().use { slave ->
 
-        instance.init()
+        slave.init()
 
         //Variables are grouped by causality and have types!
         val tempRef: RealVariable
@@ -31,14 +31,14 @@ fun main(args: Array<String>) {
 
         val stop = 10.0
         val stepSize = 1E-2
-        while (instance.currentTime <= stop) {
+        while (slave.currentTime <= stop) {
 
-            if (!instance.doStep(stepSize)) {
+            if (!slave.doStep(stepSize)) {
                 break;
             }
 
             val read = tempRef.read()
-            println("t=${instance.currentTime}, ${tempRef.name}=${read.value}")
+            println("t=${slave.currentTime}, ${tempRef.name}=${read.value}")
 
         }
 
