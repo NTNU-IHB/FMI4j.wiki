@@ -17,7 +17,7 @@ try(FmuSlave slave = fmu.asCoSimulationFmu().newInstance()) {
      
     double stop = 10    
     double stepSize = 1d/100;
-    while (slave.getCurrentTime() < stop) {
+    while (slave.getSimulationTime() <= stop) {
         if (!slave.doStep(stepSize)) {
             break;
         }
@@ -44,7 +44,7 @@ fmuFile.asCoSimulationFmu().newInstance().use { slave ->
     
     double stop = 10 .0   
     double stepSize = 1.0/100;
-    while (slave.currentTime < stop) {
+    while (slave.simulationTime <= stop) {
         if (!slave.doStep(stepSize)) {
             break;
         }
