@@ -13,7 +13,7 @@ try (FmuSlave slave = fmu.asModelExchangeFmu()
 
     slave.init();
     double dt = 1d/100;
-    while (slave.getCurrentTime() < 5) {
+    while (slave.getSimulationTime() <= 5) {
         if (!slave.step(dt)) {
              break;
         }
@@ -34,7 +34,7 @@ fmu.asModelExchangeFmu()
         
             slave.init()
             val dt = 1.0/100;
-            while (slave.currentTime < 5) {
+            while (slave.simulationTime <= 5) {
                 if (!slave.step(dt)) {
                       break
                 }
