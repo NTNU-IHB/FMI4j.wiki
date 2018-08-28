@@ -12,14 +12,15 @@ try (FmuSlave slave = fmu.asModelExchangeFmu()
     ...
 
     slave.init();
-    double dt = 1d/100;
+    double stepSize = 1.0/100;
     while (slave.getSimulationTime() <= 5) {
-        if (!slave.step(dt)) {
+        if (!slave.step(stepSize)) {
              break;
         }
     }
     
 } //slave is terminated
+fmu.close();
 ```
 
 ##### Kotlin API
@@ -33,13 +34,14 @@ fmu.asModelExchangeFmu()
             ...
         
             slave.init()
-            val dt = 1.0/100;
+            val stepSize = 1.0/100;
             while (slave.simulationTime <= 5) {
-                if (!slave.step(dt)) {
+                if (!slave.step(stepSize)) {
                       break
                 }
             }
             
 
         } //slave is terminated
+fmu.close()
 ```
