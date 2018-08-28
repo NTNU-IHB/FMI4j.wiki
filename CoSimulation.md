@@ -16,7 +16,7 @@ try(FmuSlave slave = fmu.asCoSimulationFmu().newInstance()) {
     FmiStatus status = myVar.write(5d); //write
      
     double stop = 10    
-    double stepSize = 1d/100;
+    double stepSize = 1.0/100;
     while (slave.getSimulationTime() <= stop) {
         if (!slave.doStep(stepSize)) {
             break;
