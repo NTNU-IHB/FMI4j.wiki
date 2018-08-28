@@ -14,7 +14,7 @@ try (FmuSlave slave = fmu.asModelExchangeFmu()
     slave.init();
     double stepSize = 1.0/100;
     while (slave.getSimulationTime() <= 5) {
-        if (!slave.step(stepSize)) {
+        if (!slave.doStep(stepSize)) {
              break;
         }
     }
@@ -36,7 +36,7 @@ fmu.asModelExchangeFmu()
             slave.init()
             val stepSize = 1.0/100;
             while (slave.simulationTime <= 5) {
-                if (!slave.step(stepSize)) {
+                if (!slave.doStep(stepSize)) {
                       break
                 }
             }
