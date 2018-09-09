@@ -3,7 +3,7 @@ To apply the plugin in your Gradle project, simply add
 
 ```gradle
 plugins {
-    id "no.mechatronics.sfi.fmi4j.FmuPlugin" version "0.3"
+    id "no.mechatronics.sfi.fmi4j.FmuPlugin" version "0.4.2"
 }
 ```
 
