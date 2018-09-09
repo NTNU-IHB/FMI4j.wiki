@@ -11,7 +11,7 @@ The plugin will automatically adds a dependency to the FMI4j artifact ```fmi-imp
 
 ```gradle
 fmi4j {
-    version = "0.9.2"
+    version = "0.10.0"
     configurationName = "compile"
 }
 ```
