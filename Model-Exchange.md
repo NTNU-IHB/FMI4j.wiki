@@ -11,7 +11,10 @@ try (FmuSlave slave = fmu.asModelExchangeFmu()
     //assign custom start values
     ...
 
-    slave.init();
+    slave.setupExperiment();
+    slave.enterInitializationMode();
+    slave.exitInitializationMode();
+
     double stepSize = 1.0/100;
     while (slave.getSimulationTime() <= 5) {
         if (!slave.doStep(stepSize)) {
@@ -33,7 +36,10 @@ fmu.asModelExchangeFmu()
             //assign custom start values
             ...
         
-            slave.init()
+            slave.setupExperiment()
+            slave.enterInitializationMode()
+            slave.exitInitializationMode()
+
             val stepSize = 1.0/100;
             while (slave.simulationTime <= 5) {
                 if (!slave.doStep(stepSize)) {
