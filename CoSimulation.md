@@ -10,7 +10,9 @@ try(FmuSlave slave = fmu.asCoSimulationFmu().newInstance()) {
     //assign custom start values
     myVar.setStart(2d);
                 
-    slave.init(); //throws on error
+    slave.setupExperiment();
+    slave.enterInitializationMode();
+    slave.exitInitializationMode();
         
     double myValue = myVar.read().getValue(); //read
     FmiStatus status = myVar.write(5d); //write
