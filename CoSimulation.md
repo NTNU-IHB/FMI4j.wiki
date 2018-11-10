@@ -12,7 +12,7 @@ try(FmuSlave slave = fmu.asCoSimulationFmu().newInstance()) {
     slave.exitInitializationMode();
 
     double myValue = myVar.read(slave).getValue(); //read
-    FmiStatus status = myVar.write(slave, 5d); //write
+    boolean success = myVar.write(slave, 5d); //write
      
     double stop = 10    
     double stepSize = 1.0/100;
@@ -38,7 +38,7 @@ fmuFile.asCoSimulationFmu().newInstance().use { slave ->
     slave.exitInitializationMode()
     
     val myVal = myVar.read(slave).value //read
-    val status = myVar.write(slave, 5.0) //write
+    val success = myVar.write(slave, 5.0) //write
     
     double stop = 10 .0   
     double stepSize = 1.0/100;
