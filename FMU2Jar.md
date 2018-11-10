@@ -24,7 +24,8 @@ usage: fmu2jar
 ##### API example from java
 ```java
     try (ControlledTemperature fmu = ControlledTemperature.newInstance()) { 
-        double value = fmu.getParameters().getTemperatureSource_T();
+        RealVariable temperatureSource = fmu.getParameters().getTemperatureSource_T();
+        double value = temperatureSource.read().getValue();
     } //fmu has been automatically terminated
 ```
 
@@ -32,6 +33,8 @@ usage: fmu2jar
 ##### API example from kotlin
 ```kotlin
     ControlledTemperature.newInstance().use { slave ->  
-        val value: Double = instance.parameters.getTemperatureSource_T()   
+        instance.parameters.getTemperatureSource_T().apply {
+           val value: Double = read().value;
+        }
     } //instance has been automatically terminated
 ```
