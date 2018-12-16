@@ -7,9 +7,7 @@ try(FmuSlave slave = fmu.asCoSimulationFmu().newInstance()) {
 
     RealVariable myVar = slave.getVariableByName("myVar").asRealVariable()
 
-    slave.setupExperiment();
-    slave.enterInitializationMode();
-    slave.exitInitializationMode();
+    slave.simpleSetup();
 
     double myValue = myVar.read(slave).getValue(); //read
     boolean success = myVar.write(slave, 5d); //write
@@ -33,18 +31,16 @@ fmuFile.asCoSimulationFmu().newInstance().use { slave ->
 
     val myVar = slave.getVariableByName("myVar").asRealVariable()
 
-    slave.setupExperiment()
-    slave.enterInitializationMode()
-    slave.exitInitializationMode()
+    slave.simpleSetup()
     
     val myVal = myVar.read(slave).value //read
     val success = myVar.write(slave, 5.0) //write
     
-    double stop = 10 .0   
-    double stepSize = 1.0/100;
+    val stop = 10.0   
+    val stepSize = 1.0/100
     while (slave.simulationTime <= stop) {
         if (!slave.doStep(stepSize)) {
-            break;
+            break
         }
      }
     
