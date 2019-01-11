@@ -1,17 +1,17 @@
 
 To apply the plugin in your Gradle project, simply add
 
-```gradle
+```groovy
 plugins {
-    id "no.mechatronics.sfi.fmi4j.FmuPlugin" version "0.6.0"
+    id "no.ntnu.ihb.fmi4j.FmuPlugin" version "..."
 }
 ```
 
 The plugin will automatically adds a dependency to the FMI4j artifact ```fmi-import```. It defaults to the _implementation_ configuration. You can change this behavior through the _fmi4j_ extension. You may also set the version to use. E.g:
 
-```gradle
+```groovy
 fmi4j {
-    version = "0.12.1"
+    version = "..."
     configurationName = "compile"
 }
 ```
@@ -23,9 +23,7 @@ fun main(args: Array<String>) {
 
     ControlledTemperature.newInstance().use { slave ->
 
-        slave.setupExperiment()
-        slave.enterInitializationMode()
-        slave.exitInitializationMode()
+        slave.simpleSetup()
 
         //Variables are grouped by causality and have types!
         val tempRef: RealVariable
