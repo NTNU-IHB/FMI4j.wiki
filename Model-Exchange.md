@@ -11,9 +11,7 @@ try (FmuSlave slave = fmu.asModelExchangeFmu()
     //assign custom start values
     ...
 
-    slave.setupExperiment();
-    slave.enterInitializationMode();
-    slave.exitInitializationMode();
+    slave.simpleSetup()
 
     double stepSize = 1.0/100;
     while (slave.getSimulationTime() <= 5) {
