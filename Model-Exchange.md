@@ -8,9 +8,6 @@ Fmu fmu = Fmu.from(new File("path/to/fmu.fmu"));
 try (FmuSlave slave = fmu.asModelExchangeFmu()
                         .newInstance(solver)) {
 
-    //assign custom start values
-    ...
-
     slave.simpleSetup();
 
     double stepSize = 1.0/100;
@@ -30,9 +27,6 @@ val solver = ApacheSolvers.rk4(1E-3)
 val fmu = Fmu.from(File("path/to/fmu.fmu"))
 fmu.asModelExchangeFmu()
         .newInstance(solver).use { slave -> 
-        
-            //assign custom start values
-            ...
         
             slave.simpleSetup()
 
