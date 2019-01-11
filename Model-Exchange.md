@@ -33,11 +33,10 @@ fmu.asModelExchangeFmu()
             val stepSize = 1.0/100;
             while (slave.simulationTime <= 5) {
                 if (!slave.doStep(stepSize)) {
-                      break
+                    break
                 }
             }
             
-
         } //slave is terminated
 fmu.close()
 ```
