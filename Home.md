@@ -6,4 +6,4 @@ FMI4j is implemented in Kotlin, and relies on manually written JNI code for maxi
 
 To include it in your application simply add the latest _fmi-import_ artifact from maven central to your build script:
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/no.mechatronics.sfi.fmi4j/fmi-import/badge.svg)](http://mvnrepository.com/artifact/no.mechatronics.sfi.fmi4j/fmi-import)
+[![](https://jitpack.io/v/NTNU-IHB/FMI4j.svg)](https://jitpack.io/#NTNU-IHB/FMI4j)
