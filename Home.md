@@ -4,6 +4,6 @@ FMI4j is a software library for working with FMUs on the JVM. It is the only lib
 
 FMI4j is implemented in Kotlin, and relies on manually written JNI code for maximum performance. 
 
-To include it in your application simply add the latest _fmi-import_ artifact from maven central to your build script:
+To include it in your application simply add the latest _fmi-import_ artifact from Jitpack to your build script:
 
 [![](https://jitpack.io/v/NTNU-IHB/FMI4j.svg)](https://jitpack.io/#NTNU-IHB/FMI4j)
