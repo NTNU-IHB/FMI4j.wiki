@@ -7,7 +7,7 @@ RealVariable speedVar = instance.getVariabletByName("speed").asRealVariable();
 
 //read
 FmuRealRead readSpeed = speedVar.read(); 
-//or instance.getVariableAccessor().read("speed"); 
+//or Fmi4jVariableHelper.read(instance, "speed"); 
 
 FmiStatus status = readSpeed.getStatus(); //status
 double speed = readSpeed.getValue(); //value
