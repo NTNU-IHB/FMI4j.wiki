@@ -23,6 +23,6 @@ RealVariable forceVar = instance.getVariableByName("force").asRealVariable();
 
 //write
 FmiStatus status = forceVar.write(2.0); 
-//or instance.getVariableAccessor().write("force", 2.0); 
+//or Fmi4jVariableHelper.write(instance, "force", 2.0); 
 
 ```
